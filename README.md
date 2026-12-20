@@ -1,6 +1,6 @@
 # k-format-syslog
 
-K0357 · 系统日志消息 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0357 · 系统日志消息 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 5424 Syslog 系统日志解析，校验 <PRI> (0..191) 解码 facility/severity、版本 1 与头部字段提取。
 
@@ -11,7 +11,7 @@ RFC 5424 Syslog 系统日志解析，校验 <PRI> (0..191) 解码 facility/sever
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import format_syslog;`：
 
 ```sh
-k add kense-labs/k-format-syslog --version "^0.1.0"
+k add kense-labs/k-format-syslog --version "^0.1.1"
 k lock
 k audit
 ```
