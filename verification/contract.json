@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 5424 Syslog 系统日志解析，校验 <PRI> (0..191) 解码 facility/severity、版本 1 与头部字段提取。",
+  "domain": "覆盖合法/超界 PRI (0..200)、版本 1/2、主机名与消息载荷共 32 组样本。",
+  "mutant": [
+    "if pri < 0 || pri > 191 {",
+    "if pri < 0 || pri > 999 {"
+  ]
+}
