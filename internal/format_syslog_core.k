@@ -1,4 +1,4 @@
-namespace core;
+namespace format_syslog_core;
 
 import std;
 

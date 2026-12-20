@@ -1,7 +1,7 @@
 namespace format_syslog;
 
 import std;
-import .internal.core;
+import .internal.format_syslog_core;
 
 struct SyslogEvent {
     facility: i64       = 0,
@@ -20,7 +20,7 @@ fn syslog_diagnostic(rc: i64) -> const u8[:] {
 
 fn parse_event(line: const u8[:], out: SyslogEvent&) -> i64 {
     out = SyslogEvent { .. };
-    let pri, after_pri, ok_p = core::parse_pri(line);
+    let pri, after_pri, ok_p = format_syslog_core::parse_pri(line);
     if !ok_p {
         return 1;
     }
