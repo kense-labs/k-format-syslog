@@ -2,6 +2,13 @@
 
 All notable changes to `k-format-syslog` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `encode_pri(facility, severity)`: compute RFC 5424 PRI value with range validation.
+- `severity_name(severity)`: map severity level 0..7 to standard RFC 5424 label.
+- `format_event(ev, ts, app, out)`: serialize a `SyslogEvent` to an RFC 5424 line.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

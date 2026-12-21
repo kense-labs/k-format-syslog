@@ -3,8 +3,11 @@
 建议导入名为 `format_syslog`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_event(input, options) -> Result
-syslog_diagnostic(error) -> Diagnostic
+parse_event(line, out) -> i64
+encode_pri(facility, severity) -> i64
+severity_name(severity) -> const u8[:]
+format_event(ev, ts, app, out) -> i64
+syslog_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

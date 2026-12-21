@@ -31,4 +31,12 @@ fn main() {
             }
         }
     }
+
+    let pri = format_syslog::encode_pri(20, 5);
+    let ev_o = format_syslog::SyslogEvent { facility: 20, severity: 5, version: 1, host: "srv1", msg: "ok" };
+    var wire: u8[..255] = "";
+    let rcf = format_syslog::format_event(ev_o, "2026Z", "daemon", wire);
+    var rt = format_syslog::SyslogEvent { .. };
+    let rcp = format_syslog::parse_event(wire[..], rt);
+    law(idx, true, pri == 165 && rcf == 0 && rcp == 0, format_syslog::severity_name(5) == "notice" && rt.host[..] == "srv1" && rt.msg[..] == "ok");
 }
