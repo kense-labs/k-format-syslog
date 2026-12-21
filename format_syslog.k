@@ -11,14 +11,14 @@ struct SyslogEvent {
     msg:      u8[..127] = "",
 }
 
-fn syslog_diagnostic(rc: i64) -> const u8[:] {
+inline fn syslog_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_pri"; }
     if rc == 2 { return "unsupported_version"; }
     return "malformed_header";
 }
 
-fn parse_event(line: const u8[:], out: SyslogEvent&) -> i64 {
+inline fn parse_event(line: const u8[:], out: SyslogEvent&) -> i64 {
     out = SyslogEvent { .. };
     let pri, after_pri, ok_p = format_syslog_core::parse_pri(line);
     if !ok_p {
@@ -31,7 +31,7 @@ fn parse_event(line: const u8[:], out: SyslogEvent&) -> i64 {
         return 2;
     }
     // RFC 5424: "<PRI>1 TIMESTAMP HOST APP MSG"
-    let rest = line[after_pri + 2..];
+    let rest = format_syslog_core::_k_sub(line[..], after_pri + 2, line.len);
     let _ts, r1, ok1 = split_once(rest, ' ');
     if !ok1 { return 3; }
     let host, r2, ok2 = split_once(r1, ' ');
@@ -39,8 +39,8 @@ fn parse_event(line: const u8[:], out: SyslogEvent&) -> i64 {
     let _app, msg, ok3 = split_once(r2, ' ');
     if !ok3 || msg.len > 127 { return 3; }
     out = SyslogEvent {
-        facility: pri / 8,
-        severity: pri % 8,
+        facility: pri >> 3,
+        severity: pri & 7,
         version:  1,
         host:     host,
         msg:      msg,
